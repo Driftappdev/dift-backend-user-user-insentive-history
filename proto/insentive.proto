@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package incentive;
+
+option go_package = "user-incentive-history/proto/pb/incentive;incentive";
+
+// Event payload สำหรับ Kafka / internal
+message IncentiveEvent {
+  string id = 1;               // UUID
+  string user_id = 2;
+  string type = 3;             // SPENDING_POINTS / TRAVEL_POINTS / REWARD_USAGE
+  string source = 4;           // order / transaction / trip
+  int32 points = 5;
+  string reference_id = 6;     // order_id / trip_id / transaction_id
+  string metadata = 7;         // เช่น service_type, status
+  int64 occurred_at = 8;
+  int64 created_at = 9;
+}
+
+// Response สำหรับ API / UI
+message IncentiveHistoryResponse {
+  repeated IncentiveRecord items = 1;
+}
+
+message IncentiveRecord {
+  string id = 1;
+  string type = 2;
+  string source = 3;
+  int32 points = 4;
+  string reference_id = 5;
+  string metadata = 6;
+  int64 occurred_at = 7;
+  int64 created_at = 8;
+}

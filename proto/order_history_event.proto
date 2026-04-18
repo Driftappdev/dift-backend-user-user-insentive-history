@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package incentive_order;
+
+option go_package = "user-incentive-history/proto/pb/incentive_order;incentive_order";
+
+// เลือก field ที่จำเป็นสำหรับ incentive-service
+message OrderEvent {
+  string order_id = 1;
+  string user_id = 2;
+  string service_type = 3; // FOOD, MART, RIDE
+  double amount = 4;
+  int64 created_at = 5;
+}
