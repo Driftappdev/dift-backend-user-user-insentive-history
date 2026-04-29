@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package incentive_transaction;
+
+option go_package = "user-incentive-history/proto/pb/incentive_transaction;incentive_transaction";
+
+// เลือก field ที่จำเป็นสำหรับ incentive-service
+enum TransactionType {
+  UNKNOWN = 0;
+  PAYMENT = 1;
+  REFUND = 2;
+}
+
+message TransactionEvent {
+  string transaction_id = 1;
+  string user_id = 2;
+  string source_service = 3;
+  TransactionType type = 4;
+  double amount = 5;
+  int64 occurred_at = 6;
+}

@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package incentive_trip;
+
+option go_package = "user-incentive-history/proto/pb/incentive_trip;incentive_trip";
+
+// เลือก field ที่จำเป็นสำหรับ incentive-service
+enum TripEventType {
+  CREATED = 0;
+  COMPLETED = 1;
+  CANCELLED = 2;
+}
+
+message TripEvent {
+  string trip_id = 1;
+  string user_id = 2;
+  double fare = 3;
+  TripEventType status = 4;
+  int64 start_time = 5;
+}

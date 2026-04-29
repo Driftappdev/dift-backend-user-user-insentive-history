@@ -1,0 +1,9 @@
+database:
+  dsn: "postgres://username:password@localhost:5432/incentive_db?sslmode=disable"
+
+kafka:
+  brokers:
+    - "kafka-broker1:9092"
+    - "kafka-broker2:9092"
+  group_id: "user-incentive-history-consumer-group"
+  incentive_topic: "user-incentive-events"
